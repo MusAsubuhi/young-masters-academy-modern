@@ -87,7 +87,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logo/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 
 <!-- School / LocalBusiness structured data -->
 <script type="application/ld+json">
@@ -283,14 +283,19 @@
     <h2 class="reveal">Stay in the Loop</h2>
     <p class="reveal" style="font-weight: 300; color: rgba(255,255,255,0.85); font-size: 16px; margin-top: 14px;">Sign up to receive school updates, upcoming event reminders, and occasional resources for parents — delivered directly to your WhatsApp.</p>
 
-    <form class="inline-form reveal" data-ajax-form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <!-- UPDATE: Replace YOUR_FORM_ID with actual Formspree endpoint before going live -->
+    <form class="inline-form reveal" data-ajax-form action="https://formspree.io/f/mzegkjzj" method="POST">
+      <input type="hidden" name="_subject" value="Young Masters Academy website: WhatsApp updates sign-up">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="tel" name="whatsapp_number" placeholder="Your WhatsApp number" required aria-label="Your WhatsApp number">
       <button type="submit">Subscribe →</button>
+      <label class="consent consent-dark">
+        <input type="checkbox" name="agreed_to_be_contacted" value="Yes, agreed" required>
+        <span>I agree to receive school updates from Young Masters Academy on this WhatsApp number.</span>
+      </label>
     </form>
-    <div class="form-success" style="max-width: 480px; margin: 16px auto 0; text-align: left;">Asante! You're signed up to receive WhatsApp updates from YMA.</div>
+    <div class="form-success" style="max-width: 480px; margin: 16px auto 0; text-align: left;">Asante! We have your number and will add you to our WhatsApp updates.</div>
 
-    <p class="reveal" style="font-weight: 300; color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 16px;">We will only send school updates. You can unsubscribe at any time.</p>
+    <p class="reveal" style="font-weight: 300; color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 16px;">We will only send school updates. To stop them, send us a WhatsApp message saying STOP.</p>
   </div>
 </section>
 <!-- PHASE 2: Connect to WhatsApp Business API broadcast list -->
@@ -368,6 +373,6 @@
 </footer>
 <!-- PHASE 2: Replace social links with actual verified YMA social accounts -->
 
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>

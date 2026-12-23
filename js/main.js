@@ -66,30 +66,36 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* 5. Form submit feedback (Formspree handles the actual POST) */
+  var failText = 'Sorry, your message was not sent. Please call <a href="tel:+254798639546">+254 798 639546</a> or <a href="https://wa.me/254798639546" target="_blank" rel="noopener">WhatsApp us</a>.';
   document.querySelectorAll('form[data-ajax-form]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      var successMsg = form.parentElement.querySelector('.form-success');
-      if (!successMsg) return;
+    var note = form.parentElement.querySelector('.form-success');
+    if (!note) return;
+    var thanks = note.textContent;
+    var button = form.querySelector('[type="submit"]');
+    note.setAttribute('role', 'status');
 
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var formData = new FormData(form);
+      button.disabled = true;
+      note.classList.remove('visible', 'error');
+
+      var fail = function () {
+        note.innerHTML = failText;
+        note.classList.add('visible', 'error');
+      };
 
       fetch(form.action, {
         method: 'POST',
-        body: formData,
+        body: new FormData(form),
         headers: { 'Accept': 'application/json' }
       }).then(function (response) {
-        if (response.ok) {
-          form.reset();
-          form.style.display = 'none';
-          successMsg.classList.add('visible');
-        } else {
-          successMsg.textContent = 'Something went wrong. Please call or WhatsApp us directly.';
-          successMsg.classList.add('visible');
-        }
-      }).catch(function () {
-        successMsg.textContent = 'Something went wrong. Please call or WhatsApp us directly.';
-        successMsg.classList.add('visible');
+        if (!response.ok) { fail(); return; }
+        form.reset();
+        form.style.display = 'none';
+        note.textContent = thanks;
+        note.classList.add('visible');
+      }).catch(fail).then(function () {
+        button.disabled = false;
       });
     });
   });

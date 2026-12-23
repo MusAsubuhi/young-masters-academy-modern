@@ -83,7 +83,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logo/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 
 <!-- School / LocalBusiness structured data -->
 <script type="application/ld+json">
@@ -257,8 +257,9 @@
       <span class="section-label">Send Us a Message</span>
       <h3>We will respond within one working day</h3>
 
-      <!-- UPDATE: Replace YOUR_FORM_ID with actual Formspree endpoint before going live -->
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-ajax-form style="margin-top: 24px;">
+      <form action="https://formspree.io/f/mzegkjzj" method="POST" data-ajax-form style="margin-top: 24px;">
+        <input type="hidden" name="_subject" value="Young Masters Academy website: enquiry">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-group">
           <label for="full-name">Full Name *</label>
           <input type="text" id="full-name" name="full_name" required>
@@ -266,7 +267,7 @@
         <div class="form-group">
           <label for="phone">Phone Number *</label>
           <input type="tel" id="phone" name="phone" required>
-          <span class="field-note">We use this for WhatsApp updates</span>
+          <span class="field-note">We will reply to you on this number</span>
         </div>
         <div class="form-group">
           <label for="email">Email Address</label>
@@ -284,6 +285,10 @@
           <label for="message">Message or Question</label>
           <textarea id="message" name="message" rows="4"></textarea>
         </div>
+        <label class="consent">
+          <input type="checkbox" name="school_updates_on_whatsapp" value="Yes, agreed">
+          <span>Also send me school updates on WhatsApp (optional)</span>
+        </label>
         <button type="submit" class="form-submit">Send Message →</button>
       </form>
       <div class="form-success">Asante! Thank you — we have received your message and will be in touch within one working day.</div>
@@ -423,6 +428,6 @@
   ══════════════════════════════════════════════════════════════
 -->
 
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>
