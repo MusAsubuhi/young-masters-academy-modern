@@ -1,41 +1,4 @@
 <!DOCTYPE html>
-<!--
-  YOUNG MASTERS ACADEMY WEBSITE
-  Phase 1 of 3 — Awareness & Information
-  Built: 2025
-
-  PHASE ROADMAP:
-  Phase 1 (current): Static informational site — 8 pages, Formspree forms
-  Phase 2 (next):    WhatsApp API, M-Pesa payments, CMS for content updates
-  Phase 3 (future):  Parent/student portal, CBE progress tracking, admin dashboard
-
-  School: Young Masters Academy, Likoni, Mombasa, Kenya
-  Contact: info@youngmastersacademy.sc.ke | +254 798 639546
--->
-<!--
-  SEO AUDIT — CONTACT
-  ══════════════════════════════════════════════════════════════
-  [✓] Title tag: 50–60 chars, contains primary keyword
-  [✓] Meta description: 100–160 chars, unique to this page
-  [✓] H1: exactly one, contains primary keyword
-  [✓] H2s: logical hierarchy, contain secondary keywords
-  [✓] All images: have alt text, width, height attributes (page has no content images — logo only)
-  [✓] Hero image: N/A on this page (CSS background-image)
-  [✓] Other images: N/A (no content images on this page)
-  [✓] Internal links: at least 2 contextual links to other pages
-  [✓] External links: rel="noopener noreferrer" target="_blank"
-  [✓] OG tags: complete block present
-  [✓] JSON-LD schema: LocalBusiness + School present
-  [✓] JSON-LD schema: BreadcrumbList present
-  [✓] Canonical tag: matches og:url exactly
-  [✓] lang="en-KE" on <html> tag
-  [✓] skip-link present as first element in <body>
-  [✓] ARIA labels on nav, buttons, form fields
-  [✓] Google Fonts: &display=swap present in link href
-  [✓] Scripts: all non-critical scripts have defer attribute
-  [✓] No inline styles or onclick handlers
-  ══════════════════════════════════════════════════════════════
--->
 <html lang="en-KE">
 <head>
 <meta charset="UTF-8">
@@ -83,7 +46,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logo/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=4">
 
 <!-- School / LocalBusiness structured data -->
 <script type="application/ld+json">
@@ -125,7 +88,7 @@
       "closes": "17:30"
     }
   ],
-  "sameAs": [],
+  "sameAs": ["https://www.facebook.com/profile.php?id=61597059384678", "https://www.instagram.com/youngmastersacademy/", "https://www.linkedin.com/company/147024484/"],
   "hasMap": "https://www.google.com/maps?q=-4.0942,39.6495",
   "curriculumType": "Competency Based Education (CBE)",
   "slogan": "Confident Innovators, SHINE!",
@@ -173,6 +136,7 @@
       <span>Mon – Fri: 8:00 am – 5:30 pm</span>
       <span class="top-bar-center"><a href="tel:+254798639546">+254 798 639546</a></span>
       <span><a href="mailto:info@youngmastersacademy.sc.ke">info@youngmastersacademy.sc.ke</a></span>
+      <span><a href="https://portal.youngmastersacademy.sc.ke/family">Parent sign in</a></span>
     </div>
 </header>
 
@@ -214,6 +178,7 @@
       <a href="gallery">Gallery</a>
       <a href="news">News</a>
       <a href="contact" class="active">Contact</a>
+      <a href="https://portal.youngmastersacademy.sc.ke/family">Parent sign in</a>
       <a href="https://portal.youngmastersacademy.sc.ke/guest/request" class="nav-cta" target="_blank" rel="noopener noreferrer">Apply Now</a>
     </div>
 </nav>
@@ -225,6 +190,45 @@
   <div class="container">
     <div class="breadcrumb"><a href="/">Home</a><span>/</span>Contact</div>
     <h1>Karibu! Talk to Us or Come Find Us in Likoni</h1>
+  </div>
+</section>
+
+<!-- ============ SECTION 1B: WHERE TO GO ============ -->
+<section class="section bg-off-white" aria-labelledby="routes-title">
+  <div class="container">
+    <h2 id="routes-title">How can we help you?</h2>
+    <div class="routes">
+      <div class="route">
+        <h3>Looking for a place</h3>
+        <p>Read how to join, then apply online or write to us.</p>
+        <p class="route-links"><a href="admissions#how-to-apply">How to apply</a> <a href="https://portal.youngmastersacademy.sc.ke/guest/request">Apply online</a> <a href="#" data-link="visitBooking" hidden>Book a visit</a></p>
+      </div>
+      <div class="route">
+        <h3>Parent of a current pupil</h3>
+        <p>Sign in for your child&rsquo;s fees and school updates. No PIN, or a concern to raise? Call or write to the office.</p>
+        <p class="route-links"><a href="https://portal.youngmastersacademy.sc.ke/family">Parent sign in</a> <a href="contact?from=parent#message-form">Write to the school</a> <a href="#" data-link="onlinePayment" hidden>Pay fees online</a></p>
+      </div>
+      <div class="route">
+        <h3>Partner, sponsor or organisation</h3>
+        <p>Tell us who you are and how you would like to work with the school or support a learner.</p>
+        <p class="route-links"><a href="contact?from=partner#message-form">Write to us</a></p>
+      </div>
+      <div class="route">
+        <h3>Teaching or working here</h3>
+        <p>Tell us about yourself and the work you are looking for.</p>
+        <p class="route-links"><a href="contact?from=work#message-form">Write to us</a></p>
+      </div>
+      <div class="route">
+        <h3>Supplier</h3>
+        <p>Tell us what you supply and how to reach you.</p>
+        <p class="route-links"><a href="contact?from=supplier#message-form">Write to us</a></p>
+      </div>
+      <div class="route">
+        <h3>Former pupil or family</h3>
+        <p>Tell us where you are now and how you would like to stay in touch.</p>
+        <p class="route-links"><a href="contact?from=alumni#message-form">Write to us</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -248,7 +252,7 @@
 
       <div class="tours-box">
         <h4>Where to Find Us</h4>
-        <p>We share a compound with Deliverance Church International Likoni. Please call or WhatsApp us if you need help finding the way. Curious about how we teach? Read about <a href="academics#cbe">our approach to CBE</a> or meet <a href="staff">our teachers</a>.</p>
+        <p>Parents are welcome to visit the school Monday to Friday, 8 a.m. to 5 p.m. We share a compound with Deliverance Church International Likoni. Please call or WhatsApp us if you need help finding the way. Curious about how we teach? Read about <a href="academics#cbe">our approach to CBE</a> or meet <a href="staff">our teachers</a>.</p>
       </div>
     </div>
 
@@ -257,9 +261,22 @@
       <span class="section-label">Send Us a Message</span>
       <h3>We will respond within one working day</h3>
 
-      <form action="https://formspree.io/f/mzegkjzj" method="POST" data-ajax-form style="margin-top: 24px;">
+      <form id="message-form" action="https://formspree.io/f/mzegkjzj" method="POST" data-ajax-form style="margin-top: 24px;">
         <input type="hidden" name="_subject" value="Young Masters Academy website: enquiry">
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-group">
+          <label for="enquiry-from">I am *</label>
+          <select id="enquiry-from" name="from" required>
+            <option value="">Choose one</option>
+            <option value="Parent asking about a place" data-key="admission">A parent or guardian looking for a place</option>
+            <option value="Current parent" data-key="parent">A parent of a current pupil</option>
+            <option value="Partner or sponsor" data-key="partner">A partner, sponsor or organisation</option>
+            <option value="Job seeker" data-key="work">Looking to teach or work here</option>
+            <option value="Supplier" data-key="supplier">A supplier</option>
+            <option value="Former pupil" data-key="alumni">A former pupil or family</option>
+            <option value="Other" data-key="other">Someone else</option>
+          </select>
+        </div>
         <div class="form-group">
           <label for="full-name">Full Name *</label>
           <input type="text" id="full-name" name="full_name" required>
@@ -273,17 +290,17 @@
           <label for="email">Email Address</label>
           <input type="email" id="email" name="email">
         </div>
-        <div class="form-group">
-          <label for="child-name">Child's Name *</label>
-          <input type="text" id="child-name" name="child_name" required>
+        <div class="form-group" data-child-field>
+          <label for="child-name">Child's Name</label>
+          <input type="text" id="child-name" name="child_name">
+        </div>
+        <div class="form-group" data-child-field>
+          <label for="child-age">Child's Age or Current Grade</label>
+          <input type="text" id="child-age" name="child_age">
         </div>
         <div class="form-group">
-          <label for="child-age">Child's Age or Current Grade *</label>
-          <input type="text" id="child-age" name="child_age" required>
-        </div>
-        <div class="form-group">
-          <label for="message">Message or Question</label>
-          <textarea id="message" name="message" rows="4"></textarea>
+          <label for="message">Message or Question *</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
         </div>
         <label class="consent">
           <input type="checkbox" name="school_updates_on_whatsapp" value="Yes, agreed">
@@ -296,8 +313,6 @@
 
   </div>
 </section>
-<!-- PHASE 2: Connect form to CRM or internal tracking sheet -->
-<!-- PHASE 2: Add WhatsApp Business API opt-in checkbox to form -->
 
 <!-- ============ SECTION 3: MAP ============ -->
 <section id="find-us" class="section bg-off-white">
@@ -307,7 +322,6 @@
       <h2>We Are at Deliverance Church International Likoni</h2>
       <p class="body-text" style="margin-top: 14px;">Young Masters Academy is on the Deliverance Church International Likoni compound in Likoni, Mombasa, along Likoni-Ukunda Road in the Kitaruni area. Look for the church and you have found us. <a href="https://www.google.com/maps?q=-4.0942,39.6495" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>.</p>
     </div>
-    <!-- UPDATE: Check that the pin sits exactly on the church compound; adjust the coordinates in src if needed -->
     <iframe class="map-frame reveal" src="https://www.google.com/maps?q=-4.0942,39.6495&z=18&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing Young Masters Academy at Deliverance Church International Likoni, Mombasa"></iframe>
   </div>
 </section>
@@ -341,6 +355,7 @@
         <li><a href="gallery">Gallery</a></li>
         <li><a href="news">News</a></li>
         <li><a href="contact">Contact</a></li>
+        <li><a href="https://portal.youngmastersacademy.sc.ke/family">Parent sign in</a></li>
       </ul>
     </nav>
 
@@ -361,10 +376,12 @@
         <a href="https://www.facebook.com/profile.php?id=61597059384678" aria-label="Young Masters Academy on Facebook" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
         </a>
-        <a href="https://www.youtube.com" aria-label="Young Masters Academy on YouTube" target="_blank" rel="noopener noreferrer">
+        <a href="#" data-link="youtube" hidden aria-label="Young Masters Academy on YouTube" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.7v1.6c0 1.7.2 3.5.2 3.5s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9C7.3 19 12 19 12 19s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.7.2-3.5v-1.6c0-1.7-.2-3.5-.2-3.5ZM9.9 14.6V8.9l5.4 2.8-5.4 2.9Z"/></svg>
         </a>
-        <!-- UPDATE: Replace with actual YMA YouTube URL before going live -->
+        <a href="https://www.instagram.com/youngmastersacademy/" aria-label="Young Masters Academy on Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+        </a>
         <a href="https://www.linkedin.com/company/147024484/" aria-label="Young Masters Academy on LinkedIn" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v6.3h-4v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9Z"/></svg>
         </a>
@@ -377,52 +394,9 @@
     <span>Likoni, Mombasa</span>
   </div>
 </footer>
-<!-- PHASE 2: Replace social links with actual verified YMA social accounts -->
 
-<!--
-  ══════════════════════════════════════════════════════════════
-  ACTION REQUIRED BEFORE LAUNCH — GOOGLE BUSINESS PROFILE
-  ══════════════════════════════════════════════════════════════
 
-  Google Business Profile is the single most important local SEO
-  action for Young Masters Academy. It controls what appears when
-  a parent searches "YMA Likoni", "school near Likoni Ferry", or
-  "CBE school Mombasa" on Google Maps and Google Search.
-
-  STEP 1: Go to business.google.com and sign in with the school's
-          Google account (create one at gmail.com if needed).
-
-  STEP 2: Search for "Young Masters Academy Likoni" — if a listing
-          already exists, click "Claim this business". If not,
-          click "Add your business to Google."
-
-  STEP 3: Fill in ALL fields completely:
-    Business name:    Young Masters Academy
-    Category:         Primary School (add Secondary School as secondary)
-    Address:          Likoni, Mombasa, Kenya (pin exact location on map)
-    Phone:            +254 798 639546
-    Website:          https://www.youngmastersacademy.sc.ke
-    Hours:            Mon–Fri 8:00am–5:30pm
-    Description:      "Young Masters Academy is a CBE school in Likoni,
-                      Mombasa, offering education from Daycare to Grade 9.
-                      Founded in 2005, we nurture confident innovators and
-                      compassionate leaders through Kenya's Competency Based
-                      Curriculum. Small classes, caring teachers, and a
-                      community that believes in every child. Confident Innovators, SHINE!"
-    Photos:           Upload at minimum: exterior of school, classrooms,
-                      students at work, school logo (use logo-main.png).
-
-  STEP 4: Verify the listing. Google will send a postcard with a PIN
-          to the school's physical address, or may offer phone/email
-          verification. Complete verification within 30 days or the
-          listing will not go live.
-
-  STEP 5: Once live, share the Google Maps link and embed it on
-          contact.html to replace the placeholder map iframe.
-
-  ══════════════════════════════════════════════════════════════
--->
-
-<script src="js/main.js?v=4" defer></script>
+<script src="js/site-config.js?v=1" defer></script>
+<script src="js/main.js?v=5" defer></script>
 </body>
 </html>

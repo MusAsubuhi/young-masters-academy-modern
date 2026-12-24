@@ -194,3 +194,43 @@ document.addEventListener('DOMContentLoaded', function () {
   var years = document.querySelectorAll('[data-copyright-year]');
   for (var i = 0; i < years.length; i++) years[i].textContent = new Date().getFullYear();
 })();
+
+/* Features switched on in js/site-config.js */
+(function () {
+  var settings = window.YMA_SETTINGS || {};
+  document.querySelectorAll('[data-link]').forEach(function (link) {
+    var url = settings[link.getAttribute('data-link')];
+    if (/^https:\/\//.test(url || '')) {
+      link.href = url;
+      link.hidden = false;
+    }
+  });
+})();
+
+/* Contact form: ask about a child only when the message is about one.
+   contact?from=partner (and the like) preselects the "I am" answer. */
+(function () {
+  var select = document.getElementById('enquiry-from');
+  if (!select) return;
+  var fields = document.querySelectorAll('[data-child-field]');
+
+  function update() {
+    var option = select.options[select.selectedIndex];
+    var key = option ? option.getAttribute('data-key') : null;
+    var about = key === 'admission' || key === 'parent';
+    fields.forEach(function (field) {
+      field.hidden = !about;
+      var input = field.querySelector('input');
+      input.disabled = !about;
+      input.required = about;
+    });
+  }
+
+  var wanted = new URLSearchParams(window.location.search).get('from');
+  Array.prototype.forEach.call(select.options, function (option) {
+    if (wanted && option.getAttribute('data-key') === wanted) select.value = option.value;
+  });
+  select.addEventListener('change', update);
+  select.form.addEventListener('reset', function () { setTimeout(update, 0); });
+  update();
+})();

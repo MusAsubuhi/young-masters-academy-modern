@@ -694,7 +694,8 @@ p { line-height: 1.8; }
   margin-top: 4px;
 }
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
   width: 100%;
   font-weight: 400;
   font-size: 15px;
@@ -706,7 +707,8 @@ p { line-height: 1.8; }
   transition: border-color 0.2s ease;
 }
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
   border-color: var(--navy);
   outline: none;
 }
@@ -1281,3 +1283,13 @@ p { line-height: 1.8; }
 
 [hidden] { display: none !important; }
 .news-card.hidden, .featured-post.hidden { display: none; }
+
+/* ---------- Contact routes: a plain ruled list, one row per kind of visitor ---------- */
+.routes { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; margin-top: 24px; }
+.route { border-top: 2px solid var(--navy); padding: 18px 0 20px; }
+.route h3 { font-size: 19px; margin-bottom: 6px; }
+.route p { font-size: 15px; color: var(--text-mid); }
+.route .route-links { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 4px; }
+.route-links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+#message-form { scroll-margin-top: 140px; }
+@media (max-width: 768px) { .routes { grid-template-columns: 1fr; } }
