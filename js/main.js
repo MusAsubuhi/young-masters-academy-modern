@@ -50,14 +50,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* 4. Gallery filter */
   var filterTabs = document.querySelectorAll('.filter-tab');
-  var galleryItems = document.querySelectorAll('[data-category]');
-  if (filterTabs.length && galleryItems.length) {
+  if (filterTabs.length && document.querySelector('[data-category]')) {
     filterTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         filterTabs.forEach(function (t) { t.classList.remove('active'); });
         tab.classList.add('active');
         var category = tab.getAttribute('data-filter');
-        galleryItems.forEach(function (item) {
+        /* Looked up on each click so stories added after load are filtered too */
+        document.querySelectorAll('[data-category]').forEach(function (item) {
           var match = category === 'all' || item.getAttribute('data-category') === category;
           item.classList.toggle('hidden', !match);
         });

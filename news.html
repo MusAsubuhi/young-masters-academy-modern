@@ -87,7 +87,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/images/logo/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 
 <!-- School / LocalBusiness structured data -->
 <script type="application/ld+json">
@@ -234,7 +234,7 @@
 </section>
 
 <!-- ============ SECTION 2: CATEGORY FILTERS + POST GRID ============ -->
-<section class="section bg-white">
+<section class="section bg-white" id="news-list" data-feed="https://accounts.youngmastersacademy.sc.ke/website/news.json">
   <div class="container">
     <div class="filter-tabs reveal">
       <button class="filter-tab active" data-filter="all">All</button>
@@ -245,15 +245,13 @@
       <button class="filter-tab" data-filter="staff-spotlight">Staff Spotlight</button>
     </div>
 
-    <div class="featured-post reveal">
+    <div class="featured-post reveal" data-category="school-news">
       <img src="assets/images/hero/hero-news.jpg" alt="Students at a Young Masters Academy school event in Likoni" class="img-fallback-outdoor" width="1200" height="750" loading="lazy">
       <div class="featured-post-body">
         <span class="tag-badge">School News</span>
         <h2>2027 Intake Now Open — Here's What You Need to Know</h2>
         <p>Applications for the January 2027 intake are now being accepted across all levels from Daycare to Grade 9. Here is what to prepare and how to get started.</p>
         <div class="news-date">January 2027</div>
-        <!-- UPDATE: Link to individual post page or expand inline -->
-        <a href="#" class="news-link">Read More →</a>
       </div>
     </div>
 
@@ -264,18 +262,24 @@
           <span class="tag-badge">Community</span>
           <h3>Young Masters Academy and the Likoni Community: 21 Years of Partnership</h3>
           <p>As Young Masters Academy turns 21, we reflect on what this community has meant to our school — and what YMA has meant to it.</p>
-          <!-- UPDATE: Confirm publication date and write the full story -->
           <div class="news-date">2026</div>
-          <a href="#" class="news-link">Read More →</a>
         </div>
       </div>
     </div>
 
+    <p class="news-empty" id="news-empty" role="status" hidden>No stories here yet. Please check the other sections.</p>
+
     <p class="checklist-note" style="margin-top: 32px;">More stories coming soon. To share a story or suggest a feature, contact us at <a href="mailto:info@youngmastersacademy.sc.ke" style="text-decoration: underline;">info@youngmastersacademy.sc.ke</a>. In the meantime, browse our <a href="gallery">photo gallery</a> or read more <a href="about">about our school</a>.</p>
   </div>
 </section>
-<!-- PHASE 2: Replace static posts with WordPress or Sanity CMS blog posts -->
-<!-- PHASE 2: Add category archive pages -->
+<!-- Stories are published from the staff portal (Website > News). The content above shows only if the portal cannot be reached. -->
+
+<!-- One full story, filled in by js/news.js -->
+<section class="section bg-white" id="news-story" hidden>
+  <article class="container story">
+    <a class="news-link story-back" href="news">← All news</a>
+  </article>
+</section>
 
 <!-- ============ SECTION 3: NEWSLETTER / WHATSAPP SIGNUP ============ -->
 <section class="bg-navy center-text" style="padding: 60px 0;">
@@ -367,6 +371,7 @@
 </footer>
 <!-- PHASE 2: Replace social links with actual verified YMA social accounts -->
 
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
+<script src="js/news.js" defer></script>
 </body>
 </html>
