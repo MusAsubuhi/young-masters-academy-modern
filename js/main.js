@@ -100,13 +100,23 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       });
     }
-    form.addEventListener('focusin', function () { start().catch(function () {}); });
+    // The check can take a minute on a slow line, so give it a head start:
+    // as soon as the form scrolls into view, or someone taps into it.
+    function early() { start().catch(function () {}); }
+    form.addEventListener('focusin', early);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, obs) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { obs.disconnect(); early(); }
+      }, { rootMargin: '200px' }).observe(form);
+    } else {
+      early();
+    }
     return {
       token: function () {
         return start().then(function () {
           if (token) return token;
           return new Promise(function (resolve, reject) {
-            var timer = setTimeout(reject, 15000);
+            var timer = setTimeout(reject, 90000);
             waiting.push(function (t) { clearTimeout(timer); resolve(t); });
           });
         });
@@ -128,6 +138,12 @@ document.addEventListener('DOMContentLoaded', function () {
       button.disabled = true;
       note.classList.remove('visible', 'error');
 
+      // Say what is happening if the check is still running.
+      var slow = check && setTimeout(function () {
+        note.textContent = 'Checking you are not a robot. This can take up to a minute, please keep this page open.';
+        note.classList.add('visible');
+      }, 1500);
+
       var fail = function () {
         note.innerHTML = failText;
         note.classList.add('visible', 'error');
@@ -135,6 +151,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var ready = check ? check.token() : Promise.resolve('');
       ready.then(function (token) {
+        clearTimeout(slow);
         var data = new FormData(form);
         if (token) data.set('cf-turnstile-response', token);
         return fetch(form.action, {
@@ -148,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
         form.style.display = 'none';
         note.textContent = thanks;
         note.classList.add('visible');
-      }).catch(fail).then(function () {
+      }).catch(function () { clearTimeout(slow); fail(); }).then(function () {
         if (check) check.reset(); // each token works once
         button.disabled = false;
       });
