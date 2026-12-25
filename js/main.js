@@ -67,12 +67,61 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* 5. Form submit feedback (Formspree handles the actual POST) */
   var failText = 'Sorry, your message was not sent. Please call <a href="tel:+254798639546">+254 798 639546</a> or <a href="https://wa.me/254798639546" target="_blank" rel="noopener">WhatsApp us</a>.';
+  /* Cloudflare Turnstile: loaded only once someone starts filling a form.
+     Formspree checks the token; the secret key lives there, never here. */
+  var siteKey = (window.YMA_SETTINGS || {}).turnstileSiteKey;
+  var turnstileReady;
+  function loadTurnstile() {
+    if (turnstileReady) return turnstileReady;
+    turnstileReady = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.onload = function () { resolve(window.turnstile); };
+      s.onerror = function () { turnstileReady = null; s.remove(); reject(); };
+      document.head.appendChild(s);
+    });
+    return turnstileReady;
+  }
+
+  function botCheck(form) {
+    var box, widget, token = '', waiting = [];
+    function start() {
+      return loadTurnstile().then(function (ts) {
+        if (widget !== undefined) return;
+        box = document.createElement('div');
+        box.className = 'turnstile-box';
+        form.appendChild(box); // below the button, so nothing jumps
+        widget = ts.render(box, {
+          sitekey: siteKey,
+          appearance: 'interaction-only',
+          callback: function (t) { token = t; waiting.splice(0).forEach(function (w) { w(t); }); },
+          'expired-callback': function () { token = ''; },
+          'error-callback': function () { token = ''; }
+        });
+      });
+    }
+    form.addEventListener('focusin', function () { start().catch(function () {}); });
+    return {
+      token: function () {
+        return start().then(function () {
+          if (token) return token;
+          return new Promise(function (resolve, reject) {
+            var timer = setTimeout(reject, 15000);
+            waiting.push(function (t) { clearTimeout(timer); resolve(t); });
+          });
+        });
+      },
+      reset: function () { token = ''; if (widget !== undefined) window.turnstile.reset(widget); }
+    };
+  }
+
   document.querySelectorAll('form[data-ajax-form]').forEach(function (form) {
     var note = form.parentElement.querySelector('.form-success');
     if (!note) return;
     var thanks = note.textContent;
     var button = form.querySelector('[type="submit"]');
     note.setAttribute('role', 'status');
+    var check = siteKey ? botCheck(form) : null;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -84,10 +133,15 @@ document.addEventListener('DOMContentLoaded', function () {
         note.classList.add('visible', 'error');
       };
 
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
+      var ready = check ? check.token() : Promise.resolve('');
+      ready.then(function (token) {
+        var data = new FormData(form);
+        if (token) data.set('cf-turnstile-response', token);
+        return fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
       }).then(function (response) {
         if (!response.ok) { fail(); return; }
         form.reset();
@@ -95,6 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
         note.textContent = thanks;
         note.classList.add('visible');
       }).catch(fail).then(function () {
+        if (check) check.reset(); // each token works once
         button.disabled = false;
       });
     });

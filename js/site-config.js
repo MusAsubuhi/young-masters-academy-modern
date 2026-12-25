@@ -7,5 +7,6 @@
 window.YMA_SETTINGS = {
   youtube: '',        // the school's YouTube channel
   visitBooking: '',   // an online visit booking page
-  onlinePayment: ''   // an online fee payment page, once one is agreed
+  onlinePayment: '',  // an online fee payment page, once one is agreed
+  turnstileSiteKey: ''  // Cloudflare Turnstile SITE key (public). Empty = no bot check.
 };

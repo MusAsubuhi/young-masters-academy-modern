@@ -736,6 +736,7 @@ p { line-height: 1.8; }
 .form-success.visible { display: block; }
 .form-success.error { background: #FDECEC; border-left-color: #B42318; color: #7A1A12; text-align: left; }
 .form-success.error a { color: inherit; font-weight: 600; text-decoration: underline; }
+.turnstile-box { flex: 1 1 100%; }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .consent { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; margin-bottom: 16px; font-size: 14px; line-height: 1.5; color: var(--text-dark); cursor: pointer; }
 .consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--navy); }
