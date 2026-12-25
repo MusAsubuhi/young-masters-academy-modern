@@ -67,6 +67,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* 5. Form submit feedback (Formspree handles the actual POST) */
   var failText = 'Sorry, your message was not sent. Please call <a href="tel:+254798639546">+254 798 639546</a> or <a href="https://wa.me/254798639546" target="_blank" rel="noopener">WhatsApp us</a>.';
+  var checkFailText = '<strong>Your message has not been sent yet.</strong> Our security check couldn\'t finish, often because the internet connection is slow. Please <a href="https://wa.me/254798639546" target="_blank" rel="noopener">WhatsApp</a> or call us on <a href="tel:+254798639546">+254 798 639546</a>. What you typed is still in the form above, so you can copy it.';
   /* Cloudflare Turnstile: loaded only once someone starts filling a form.
      Formspree checks the token; the secret key lives there, never here. */
   var siteKey = (window.YMA_SETTINGS || {}).turnstileSiteKey;
@@ -90,10 +91,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (widget !== undefined) return;
         box = document.createElement('div');
         box.className = 'turnstile-box';
+        box.style.marginTop = '12px';
         form.appendChild(box); // below the button, so nothing jumps
         widget = ts.render(box, {
           sitekey: siteKey,
-          appearance: 'interaction-only',
+          size: 'flexible',
           callback: function (t) { token = t; waiting.splice(0).forEach(function (w) { w(t); }); },
           'expired-callback': function () { token = ''; },
           'error-callback': function () { token = ''; }
@@ -138,20 +140,17 @@ document.addEventListener('DOMContentLoaded', function () {
       button.disabled = true;
       note.classList.remove('visible', 'error');
 
-      // Say what is happening if the check is still running.
-      var slow = check && setTimeout(function () {
-        note.textContent = 'Checking you are not a robot. This can take up to a minute, please keep this page open.';
-        note.classList.add('visible');
-      }, 1500);
-
       var fail = function () {
         note.innerHTML = failText;
         note.classList.add('visible', 'error');
       };
 
       var ready = check ? check.token() : Promise.resolve('');
+      var checked = false;
+      var box = form.querySelector('.turnstile-box');
+      if (box) box.scrollIntoView({ block: 'nearest' });
       ready.then(function (token) {
-        clearTimeout(slow);
+        checked = true;
         var data = new FormData(form);
         if (token) data.set('cf-turnstile-response', token);
         return fetch(form.action, {
@@ -165,7 +164,10 @@ document.addEventListener('DOMContentLoaded', function () {
         form.style.display = 'none';
         note.textContent = thanks;
         note.classList.add('visible');
-      }).catch(function () { clearTimeout(slow); fail(); }).then(function () {
+      }).catch(function () {
+        fail();
+        if (!checked) note.innerHTML = checkFailText;
+      }).then(function () {
         if (check) check.reset(); // each token works once
         button.disabled = false;
       });
